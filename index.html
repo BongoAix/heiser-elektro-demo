@@ -5,35 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Torsten Heiser Elektroinstallationen | Ihr Elektriker in Neulußheim</title>
     <meta name="description" content="Torsten Heiser Elektroinstallationen in Neulußheim. Ihr Experte für Elektroinstallationen, Alarmanlagen, Satellitenanlagen & mehr. Jetzt anrufen: 06205 34539">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #1e40af;
-            --primary-dark: #1e3a8a;
-            --accent: #f59e0b;
-            --text: #1f2937;
-            --text-light: #6b7280;
-            --bg: #ffffff;
-            --bg-alt: #f3f4f6;
+            --primary: #FFD700;
+            --primary-dark: #E6C200;
+            --black: #000000;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #333333;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
         }
         
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             line-height: 1.6;
-            color: var(--text);
+            color: var(--medium-gray);
         }
         
         /* Header */
         header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            color: var(--white);
             padding: 1rem 0;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
         
         .header-content {
@@ -43,68 +44,192 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 80px;
         }
         
         .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--black);
+            font-size: 24px;
+        }
+        
+        .logo-text h1 {
             font-size: 1.5rem;
             font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--white);
         }
         
-        .logo span {
-            color: var(--accent);
-        }
-        
-        .header-contact {
-            text-align: right;
+        .logo-text span {
+            color: var(--primary);
         }
         
         .header-contact a {
-            color: white;
+            background: var(--primary);
+            color: var(--black);
+            padding: 12px 25px;
+            border-radius: 50px;
             text-decoration: none;
-            font-size: 1.2rem;
-            font-weight: 600;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .header-contact a:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
         }
         
         /* Hero */
         .hero {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
             padding: 8rem 2rem 4rem;
-            text-align: center;
+            position: relative;
+            overflow: hidden;
         }
         
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: var(--primary);
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+            opacity: 0.1;
         }
         
-        .hero p {
-            font-size: 1.25rem;
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            opacity: 0.9;
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
         }
         
-        .cta-button {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
+        .hero-content h2 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .hero-content h1 {
+            color: var(--white);
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+        
+        .hero-content p {
+            color: #ccc;
             font-size: 1.1rem;
-            transition: transform 0.2s;
+            margin-bottom: 30px;
+            max-width: 500px;
         }
         
-        .cta-button:hover {
-            transform: translateY(-2px);
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--black);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--black);
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        
+        .hero-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--primary);
+            color: var(--black);
+            padding: 20px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .hero-badge span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 900;
         }
         
         /* Services */
         .services {
-            padding: 4rem 2rem;
-            background: var(--bg-alt);
+            padding: 100px 2rem;
+            background: var(--light-gray);
         }
         
         .container {
@@ -112,121 +237,246 @@
             margin: 0 auto;
         }
         
-        .section-title {
+        .section-header {
             text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h3 {
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        
+        .section-header h2 {
+            color: var(--black);
             font-size: 2.5rem;
-            margin-bottom: 3rem;
+            font-weight: 700;
         }
         
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 30px;
         }
         
         .service-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.2s;
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            border-bottom: 4px solid transparent;
         }
         
         .service-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-bottom-color: var(--primary);
         }
         
         .service-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            width: 80px;
+            height: 80px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
         }
         
         .service-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-            color: var(--primary);
+            color: var(--black);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
         }
         
         /* About */
         .about {
-            padding: 4rem 2rem;
+            padding: 100px 2rem;
+            background: var(--white);
         }
         
-        .about-content {
-            max-width: 800px;
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
             margin: 0 auto;
-            text-align: center;
         }
         
-        .about h2 {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
+        .about-image {
+            position: relative;
         }
         
-        .about p {
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 4px solid var(--primary);
+            border-radius: 10px;
+            z-index: -1;
+        }
+        
+        .about-content h2 {
+            color: var(--black);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-content h2 span {
+            color: var(--primary);
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
             font-size: 1.1rem;
-            color: var(--text-light);
-            margin-bottom: 1rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature span {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* Emergency Banner */
+        .emergency-banner {
+            background: var(--primary);
+            color: var(--black);
+            text-align: center;
+            padding: 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .emergency-banner a {
+            color: var(--black);
+            text-decoration: underline;
         }
         
         /* Contact */
         .contact {
-            padding: 4rem 2rem;
-            background: var(--bg-alt);
+            padding: 100px 2rem;
+            background: var(--black);
+        }
+        
+        .contact .section-header h2 {
+            color: var(--white);
         }
         
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            max-width: 1000px;
+            gap: 60px;
+            max-width: 1200px;
             margin: 0 auto;
         }
         
         .contact-info h3 {
+            color: var(--white);
             font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
+            margin-bottom: 25px;
         }
         
         .contact-item {
-            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
         }
         
-        .contact-item strong {
-            display: block;
-            color: var(--text);
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
         }
         
-        .contact-item a {
-            color: var(--primary);
+        .contact-item h4 {
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+        
+        .contact-item p, .contact-item a {
+            color: #aaa;
             text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-item a:hover {
+            color: var(--primary);
         }
         
         .contact-form {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            background: var(--dark-gray);
+            padding: 40px;
+            border-radius: 10px;
         }
         
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 25px;
         }
         
         .form-group label {
             display: block;
-            margin-bottom: 0.5rem;
+            color: var(--white);
+            margin-bottom: 8px;
             font-weight: 500;
         }
         
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
+            padding: 15px;
+            border: 1px solid #444;
+            background: var(--medium-gray);
+            color: var(--white);
+            border-radius: 8px;
             font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
         }
         
         .form-group textarea {
@@ -235,40 +485,87 @@
         }
         
         .submit-btn {
-            background: var(--primary);
-            color: white;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
             width: 100%;
+            padding: 18px;
+            background: var(--primary);
+            color: var(--black);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
         }
         
         .submit-btn:hover {
             background: var(--primary-dark);
+            transform: translateY(-2px);
         }
         
         /* Footer */
         footer {
-            background: var(--text);
-            color: white;
+            background: var(--black);
+            color: var(--primary);
             text-align: center;
             padding: 2rem;
         }
         
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-container,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding-top: 100px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-image {
+                order: -1;
+            }
+            
+            .about-image::before {
+                display: none;
+            }
+        }
+        
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .contact-grid { grid-template-columns: 1fr; }
-            .header-content { flex-direction: column; gap: 1rem; }
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                height: auto;
+                padding: 1rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <header>
         <div class="header-content">
-            <div class="logo">⚡ Torsten <span>Heiser</span></div>
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <div class="logo-text">
+                    <h1>Torsten <span>Heiser</span></h1>
+                </div>
+            </div>
             <div class="header-contact">
                 <a href="tel:+49620534539">📞 06205 / 34539</a>
             </div>
@@ -276,14 +573,32 @@
     </header>
 
     <section class="hero">
-        <h1>Ihr Elektriker in Neulußheim</h1>
-        <p>Von Alarmanlagen über Satellitenanlagen bis zu kompletten Elektroinstallationen – wir sind seit über 20 Jahren Ihr zuverlässiger Partner in Neulußheim und Umgebung.</p>
-        <a href="#kontakt" class="cta-button">Jetzt anfragen</a>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h2>⚡ Professionelle Elektrodienstleistungen</h2>
+                <h1>Ihr zuverlässiger <span>Elektriker</span> in Neulußheim</h1>
+                <p>Von Alarmanlagen über Satellitenanlagen bis zu kompletten Elektroinstallationen – wir sind seit über 20 Jahren Ihr zuverlässiger Partner in Neulußheim und Umgebung.</p>
+                <div class="hero-buttons">
+                    <a href="#kontakt" class="btn-primary">Jetzt anfragen</a>
+                    <a href="tel:+49620534539" class="btn-secondary">📞 06205 / 34539</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.pexels.com/photos/8961092/pexels-photo-8961092.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Torsten Heiser - Elektroinstallationen">
+                <div class="hero-badge">
+                    <span>20+</span>
+                    Jahre Erfahrung
+                </div>
+            </div>
+        </div>
     </section>
 
     <section class="services" id="leistungen">
         <div class="container">
-            <h2 class="section-title">Unsere Leistungen</h2>
+            <div class="section-header">
+                <h3>Unsere Leistungen</h3>
+                <h2>Was wir für Sie tun können</h2>
+            </div>
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">⚡</div>
@@ -321,41 +636,84 @@
 
     <section class="about" id="ueberuns">
         <div class="container">
-            <div class="about-content">
-                <h2>Torsten Heiser Elektroinstallationen</h2>
-                <p>Seit über 20 Jahren sind wir Ihr verlässlicher Elektriker in Neulußheim und der Region. Von A wie Alarmanlagen bis Z wie Zentralstaubsauger – wir bieten Ihnen das komplette Spektrum moderner Elektrotechnik.</p>
-                <p>Unser Anspruch: Qualität, Zuverlässigkeit und faire Preise. Als Meisterbetrieb garantieren wir Ihnen fachgerechte Arbeit nach aktuellen Normen und Vorschriften.</p>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Torsten Heiser Team">
+                </div>
+                <div class="about-content">
+                    <h2>Torsten Heiser <span>Elektroinstallationen</span></h2>
+                    <p>Seit über 20 Jahren sind wir Ihr verlässlicher Elektriker in Neulußheim und der Region. Von A wie Alarmanlagen bis Z wie Zentralstaubsauger – wir bieten Ihnen das komplette Spektrum moderner Elektrotechnik.</p>
+                    <p>Unser Anspruch: Qualität, Zuverlässigkeit und faire Preise. Als Meisterbetrieb garantieren wir Ihnen fachgerechte Arbeit nach aktuellen Normen und Vorschriften.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <span>✓</span>
+                            <p>Meisterbetrieb</p>
+                        </div>
+                        <div class="feature">
+                            <span>✓</span>
+                            <p>Fairer Festpreis</p>
+                        </div>
+                        <div class="feature">
+                            <span>✓</span>
+                            <p>5 Jahre Garantie</p>
+                        </div>
+                        <div class="feature">
+                            <span>✓</span>
+                            <p>Persönliche Beratung</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
+    <div class="emergency-banner">
+        🚨 Elektro-Notdienst: <a href="tel:+49620534539">06205 / 34539</a> - Schnelle Hilfe bei Stromausfall!
+    </div>
+
     <section class="contact" id="kontakt">
         <div class="container">
-            <h2 class="section-title">Kontaktieren Sie uns</h2>
+            <div class="section-header">
+                <h3>Kontakt</h3>
+                <h2>Sprechen Sie uns an</h2>
+            </div>
             <div class="contact-grid">
                 <div class="contact-info">
                     <h3>Torsten Heiser Elektroinstallationen</h3>
                     <div class="contact-item">
-                        <strong>📍 Adresse</strong>
-                        Ahornweg 7<br>
-                        68809 Neulußheim
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>Ahornweg 7<br>68809 Neulußheim</p>
+                        </div>
                     </div>
                     <div class="contact-item">
-                        <strong>📞 Telefon</strong>
-                        <a href="tel:+49620534539">06205 / 34539</a>
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Telefon</h4>
+                            <a href="tel:+49620534539">06205 / 34539</a>
+                        </div>
                     </div>
                     <div class="contact-item">
-                        <strong>📠 Fax</strong>
-                        06205 / 34539
+                        <div class="contact-icon">📠</div>
+                        <div>
+                            <h4>Fax</h4>
+                            <p>06205 / 34539</p>
+                        </div>
                     </div>
                     <div class="contact-item">
-                        <strong>📧 E-Mail</strong>
-                        <a href="mailto:info@elektro-heiser.de">info@elektro-heiser.de</a>
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h4>E-Mail</h4>
+                            <a href="mailto:info@elektro-heiser.de">info@elektro-heiser.de</a>
+                        </div>
                     </div>
                     <div class="contact-item">
-                        <strong>🕐 Öffnungszeiten</strong>
-                        Mo-Fr: 08:00 - 17:00 Uhr<br>
-                        Termine nach Vereinbarung
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <h4>Öffnungszeiten</h4>
+                            <p>Mo-Fr: 08:00 - 17:00 Uhr<br>Termine nach Vereinbarung</p>
+                        </div>
                     </div>
                 </div>
                 <div class="contact-form">
@@ -376,7 +734,7 @@
                             <label for="message">Ihre Nachricht *</label>
                             <textarea id="message" required></textarea>
                         </div>
-                        <button type="submit" class="submit-btn">Nachricht senden</button>
+                        <button type="submit" class="submit-btn">Nachricht senden →</button>
                     </form>
                 </div>
             </div>
