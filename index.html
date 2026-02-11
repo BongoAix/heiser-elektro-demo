@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torsten Heiser Elektroinstallationen | Ihr Elektriker in Neulußheim</title>
+    <meta name="description" content="Torsten Heiser Elektroinstallationen in Neulußheim. Ihr Experte für Elektroinstallationen, Alarmanlagen, Satellitenanlagen & mehr. Jetzt anrufen: 06205 34539">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --accent: #f59e0b;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --bg-alt: #f3f4f6;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .header-contact {
+            text-align: right;
+        }
+        
+        .header-contact a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Services */
+        .services {
+            padding: 4rem 2rem;
+            background: var(--bg-alt);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        /* About */
+        .about {
+            padding: 4rem 2rem;
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        
+        /* Contact */
+        .contact {
+            padding: 4rem 2rem;
+            background: var(--bg-alt);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .contact-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-item strong {
+            display: block;
+            color: var(--text);
+        }
+        
+        .contact-item a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">⚡ Torsten <span>Heiser</span></div>
+            <div class="header-contact">
+                <a href="tel:+49620534539">📞 06205 / 34539</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Ihr Elektriker in Neulußheim</h1>
+        <p>Von Alarmanlagen über Satellitenanlagen bis zu kompletten Elektroinstallationen – wir sind seit über 20 Jahren Ihr zuverlässiger Partner in Neulußheim und Umgebung.</p>
+        <a href="#kontakt" class="cta-button">Jetzt anfragen</a>
+    </section>
+
+    <section class="services" id="leistungen">
+        <div class="container">
+            <h2 class="section-title">Unsere Leistungen</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Elektroinstallationen</h3>
+                    <p>Komplette Elektroinstallationen für Neubauten und Sanierungen. Professionell, sicher und nach neuesten Standards.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔔</div>
+                    <h3>Alarmanlagen</h3>
+                    <p>Modernes Sicherheitstechnik für Ihr Zuhause oder Gewerbe. Von der Planung bis zur Installation aus einer Hand.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📡</div>
+                    <h3>Satelliten- & Kabelfernsehen</h3>
+                    <p>Professioneller Anschluss und Installation von SAT- und Kabelanlagen für besten Empfang.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌡️</div>
+                    <h3>Heizsysteme & Elektroheizungen</h3>
+                    <p>Energieeffiziente Heizlösungen und Elektroheizungen für jeden Raum und Bedarf.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Überspannungsschutz</h3>
+                    <p>Schutz für Ihre Elektronik vor Überspannung. Blitzschutz und Schutzgeräte nach Vorschrift.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔥</div>
+                    <h3>Rauchmelder</h3>
+                    <p>Verpflichtender Einbau von Rauchwarnmeldern nach DIN. Wir beraten und installieren.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="ueberuns">
+        <div class="container">
+            <div class="about-content">
+                <h2>Torsten Heiser Elektroinstallationen</h2>
+                <p>Seit über 20 Jahren sind wir Ihr verlässlicher Elektriker in Neulußheim und der Region. Von A wie Alarmanlagen bis Z wie Zentralstaubsauger – wir bieten Ihnen das komplette Spektrum moderner Elektrotechnik.</p>
+                <p>Unser Anspruch: Qualität, Zuverlässigkeit und faire Preise. Als Meisterbetrieb garantieren wir Ihnen fachgerechte Arbeit nach aktuellen Normen und Vorschriften.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+        <div class="container">
+            <h2 class="section-title">Kontaktieren Sie uns</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Torsten Heiser Elektroinstallationen</h3>
+                    <div class="contact-item">
+                        <strong>📍 Adresse</strong>
+                        Ahornweg 7<br>
+                        68809 Neulußheim
+                    </div>
+                    <div class="contact-item">
+                        <strong>📞 Telefon</strong>
+                        <a href="tel:+49620534539">06205 / 34539</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>📠 Fax</strong>
+                        06205 / 34539
+                    </div>
+                    <div class="contact-item">
+                        <strong>📧 E-Mail</strong>
+                        <a href="mailto:info@elektro-heiser.de">info@elektro-heiser.de</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>🕐 Öffnungszeiten</strong>
+                        Mo-Fr: 08:00 - 17:00 Uhr<br>
+                        Termine nach Vereinbarung
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Ihr Name *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-Mail *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Ihre Nachricht *</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Nachricht senden</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Torsten Heiser Elektroinstallationen. Alle Rechte vorbehalten.</p>
+    </footer>
+</body>
+</html>
